@@ -1,0 +1,125 @@
+Option Explicit
+Dim Subjects As String
+Dim name As String
+Dim ws As Worksheet
+Dim lastrow As Long
+Dim Gender As String
+
+
+Private Sub CheckBox1_Click()
+
+End Sub
+
+Private Sub CheckBox2_Click()
+
+End Sub
+
+Private Sub CheckBox3_Click()
+
+End Sub
+
+Private Sub ComboBox1_Change()
+ComboBox1.AddItem ("BSCS")
+ComboBox1.AddItem ("BSIT")
+
+End Sub
+
+Private Sub ComboBox2_Change()
+ComboBox2.AddItem ("Male")
+ComboBox2.AddItem ("Female")
+End Sub
+
+
+Private Sub CommandButton1_Click()
+
+Set ws = ThisWorkbook.Sheets("Sheet1")
+
+'find next empty row
+lastrow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row + 1
+
+'Enter Name
+ws.Cells(lastrow, 1).Value = TextBox1.Value
+
+'Course from ComboBox
+ws.Cells(lastrow, 2).Value = ComboBox1.Value
+
+'Sex
+If OptionButton1.Value = True Then
+    ws.Cells(lastrow, 3).Value = "Male"
+ElseIf OptionButton2.Value = True Then
+    ws.Cells(lastrow, 3).Value = "Female"
+End If
+
+'Courses (Checkbox)
+Dim courses As String
+
+If CheckBox1.Value = True Then
+    courses = courses & "CSEL "
+End If
+
+If CheckBox2.Value = True Then
+    courses = courses & "ITEC "
+End If
+
+If CheckBox3.Value = True Then
+    courses = courses & "CMSC "
+End If
+
+ws.Cells(lastrow, 4).Value = courses
+
+'Clear form after submit
+TextBox1.Value = ""
+ComboBox1.Value = ""
+OptionButton1.Value = False
+OptionButton2.Value = False
+CheckBox1.Value = False
+CheckBox2.Value = False
+CheckBox3.Value = False
+
+
+MsgBox "Data Saved Successfully!"
+
+End Sub
+
+Private Sub CommandButton2_Click()
+txt
+End Sub
+
+Private Sub CommandButton3_Click()
+
+End Sub
+
+Private Sub CommandButton5_Click()
+Dim ws As Worksheet
+Set ws = ThisWorkbook.Sheets("Sheet1")
+
+Dim foundCell As Range
+Set foundCell = ws.Columns(1).Find(What:=
+End Sub
+
+Private Sub Label1_Click()
+
+End Sub
+
+Private Sub OptionButton1_Click()
+If OptionButton1.Value = True Then Gender = OptionButton1.Caption
+End Sub
+
+Private Sub OptionButton2_Click()
+If OptionButton1.Value = True Then Gender = OptionButton1.Caption
+End Sub
+
+Private Sub TextBox1_Change()
+
+End Sub
+
+Private Sub UserForm_Click()
+ComboBox1.AddItem ("male")
+ComboBox1.AddItem ("female")
+End Sub
+
+Private Sub UserForm_Initialize()
+OptionButton1.Value = True ' Set Male option as default
+ComboBox1.AddItem ("BSCS")
+ComboBox1.AddItem ("BSIT")
+End Sub
